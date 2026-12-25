@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سلسلة الحوت التعليمية</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f6;color:#132b33;font:17px/1.7 Tahoma,sans-serif}
+main{max-width:36rem;margin:auto;padding:1.5rem 1rem}
+h1{margin:0;border-bottom:6px solid #f2b705}
+li{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid #cbdcda}
+ul{padding:0}
+label{display:block;margin-top:.8rem;font-weight:700}
+input,select,button,.send{width:100%;font:inherit;padding:.7rem;border-radius:8px;border:1px solid #cbdcda;background:#fff;color:#132b33}
+button,.send{display:block;text-align:center;text-decoration:none;margin-top:1rem;background:#0f5c63;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>سلسلة الحوت التعليمية</h1>
+<p>اللغة العربية للابتدائي والإعدادي والثانوي، مع مستر عبدالرحيم مشالي.</p>
+<h2>المذكرات</h2>
+<ul id="notes"></ul>
+<h2>احجز درسك</h2>
+<form id="f">
+<label for="n">اسم الطالب</label><input id="n" required>
+<label for="g">الصف الدراسي</label>
+<select id="g" required><option value="">اختار الصف</option></select>
+<label for="p">رقم ولي الأمر</label><input id="p" type="tel" required>
+<label for="t">الميعاد المناسب</label><input id="t" required>
+<button>جهّز رسالة الحجز</button>
+</form>
+<div id="out"></div>
+</main>
+<script>
+const PHONE = "201095746164";
+const NOTES = [["مذكرة النحو",""],["مذكرة البلاغة",""],["مراجعة نهائية",""]];
+const $ = id => document.getElementById(id);
+for (const [name, url] of NOTES) {
+  const li = document.createElement("li");
+  const x = document.createElement(url ? "a" : "span");
+  x.textContent = url ? "تحميل" : "قريبًا";
+  if (url) x.href = url;
+  li.append(name, x);
+  $("notes").append(li);
+}
+const stages = {"الابتدائي":["الأول","الثاني","الثالث","الرابع","الخامس","السادس"],"الإعدادي":["الأول","الثاني","الثالث"],"الثانوي":["الأول","الثاني","الثالث"]};
+for (const s in stages) for (const y of stages[s]) $("g").add(new Option(y + " " + s));
+$("f").addEventListener("input", () => $("out").textContent = "");
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = `حجز درس جديد\nالطالب: ${$("n").value}\nالصف: ${$("g").value}\nولي الأمر: ${$("p").value}\nالميعاد: ${$("t").value}`;
+  const a = document.createElement("a");
+  a.className = "send";
+  a.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+  a.textContent = "افتح واتساب واضغط إرسال";
+  $("out").replaceChildren(a);
+});
+</script>
+</body>
+</html>
